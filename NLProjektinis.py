@@ -38,7 +38,7 @@ PizzaHutTrain, PizzaHutTest = train_test_split(PizzaHutData, test_size = 0.2)
 print(f'train - 80%: {len(PizzaHutTrain)}')
 print(f'test - 20%: {len(PizzaHutTest)}')
 
-# VADER sentimentų analizė:
+# Klasifikacijos funkcija:
 def classify(x):
     if x >= 0.05:
         return 'pos'
@@ -46,6 +46,7 @@ def classify(x):
         return 'neg'
     return 'neu'
 
+# VADER sentimentų analizė:
 McDonaldsTest['scores'] = McDonaldsTest['review'].apply(lambda review: sid.polarity_scores(review))
 McDonaldsTest['compound'] = McDonaldsTest['scores'].apply(lambda score: score['compound'])
 McDonaldsTest['comp_score'] = McDonaldsTest['compound'].apply(classify)
